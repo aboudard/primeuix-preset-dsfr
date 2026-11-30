@@ -21,7 +21,7 @@
             "input": "apps/demo-ng/public"
           },
           {
-            "glob": "{core/core.min.css,scheme/scheme.min.css,fonts/*}",
+            "glob": "{core/core.min.css,scheme/scheme.min.css,dsfr.min.css,fonts/*,icons/**/*.svg}",
             "input": "node_modules/@gouvfr/dsfr/dist",
             "output": "dsfr"
           }

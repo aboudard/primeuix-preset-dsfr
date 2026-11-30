@@ -104,28 +104,30 @@ de palette correspondant quand il existe (`#3a3a3a` → `{grey.700}`), sinon gar
 (états hover / active du mode sombre, absents des échelles). En mode pont, la valeur est
 enveloppée dans `var(--<token décisionnel>, …)`.
 
-| Token Prime                                                      | Token DSFR                                                          | Clair / sombre        |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------- |
-| `primary.color` / `hoverColor` / `activeColor`                   | `background-action-high-blue-france` (+ `-hover`, `-active`)        | `#000091` / `#8585f6` |
-| `primary.contrastColor`                                          | `text-inverted-blue-france`                                         | `#f5f5fe` / `#000091` |
-| `surface.0` → `surface.950`                                      | échelle `grey` (identique dans les deux thèmes)                     | `#ffffff` → `#161616` |
-| `highlight.background` / `focusBackground`                       | `background-active-blue-france` (+ `-hover`)                        | `#000091` / `#8585f6` |
-| `highlight.color`                                                | `text-inverted-blue-france`                                         |                       |
-| `text.color` / `hoverMutedColor`                                 | `text-default-grey`                                                 | `#3a3a3a` / `#cecece` |
-| `text.hoverColor`                                                | `text-title-grey`                                                   | `#161616` / `#ffffff` |
-| `text.mutedColor`                                                | `text-mention-grey`                                                 | `#666666` / `#929292` |
-| `content.background` / `hoverBackground`                         | `background-default-grey` (+ `-hover`)                              | `#ffffff` / `#161616` |
-| `content.borderColor`, `overlay.*.borderColor`                   | `border-default-grey`                                               | `#dddddd` / `#353535` |
-| `overlay.select` / `popover` (fond, ombre)                       | `background-overlap-grey`, ombre `overlap`                          |                       |
-| `overlay.modal` (fond, ombre)                                    | `background-lifted-grey`, ombre `lifted`                            |                       |
-| `list.option.focusBackground`, `navigation.item.focusBackground` | `background-overlap-grey-hover`                                     |                       |
-| `navigation.item.activeBackground` / `activeColor`               | `background-open-blue-france` / `text-active-blue-france`           |                       |
-| `formField.background` (+ `filled*`)                             | `background-contrast-grey` (+ `-hover`)                             | `#eeeeee` / `#242424` |
-| `formField.color`, `iconColor`                                   | `text-default-grey`                                                 |                       |
-| `formField.placeholderColor`, `floatLabel*Color`                 | `text-mention-grey`                                                 |                       |
-| `formField.disabledBackground` / `disabledColor`                 | `background-disabled-grey` / `text-disabled-grey`                   |                       |
-| `formField.invalidBorderColor`                                   | `border-plain-error`                                                | `#ce0500` / `#ff5655` |
-| `formField.shadow`                                               | `inset 0 -2px 0 0` + `border-plain-grey` (trait bas de `.fr-input`) | `#3a3a3a` / `#cecece` |
+| Token Prime                                                      | Token DSFR                                                            | Clair / sombre        |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------- |
+| `primary.color` / `hoverColor` / `activeColor`                   | `background-action-high-blue-france` (+ `-hover`, `-active`)          | `#000091` / `#8585f6` |
+| `primary.contrastColor`                                          | `text-inverted-blue-france`                                           | `#f5f5fe` / `#000091` |
+| `surface.0` → `surface.950`                                      | échelle `grey` (identique dans les deux thèmes)                       | `#ffffff` → `#161616` |
+| `highlight.background` / `focusBackground`                       | `background-active-blue-france` (+ `-hover`)                          | `#000091` / `#8585f6` |
+| `highlight.color`                                                | `text-inverted-blue-france`                                           |                       |
+| `text.color` / `hoverMutedColor`                                 | `text-default-grey`                                                   | `#3a3a3a` / `#cecece` |
+| `text.hoverColor`                                                | `text-title-grey`                                                     | `#161616` / `#ffffff` |
+| `text.mutedColor`                                                | `text-mention-grey`                                                   | `#666666` / `#929292` |
+| `content.background` / `hoverBackground`                         | `background-default-grey` (+ `-hover`)                                | `#ffffff` / `#161616` |
+| `content.borderColor`, `overlay.*.borderColor`                   | `border-default-grey`                                                 | `#dddddd` / `#353535` |
+| `overlay.select` / `popover` (fond, ombre)                       | `background-overlap-grey`, ombre `overlap`                            |                       |
+| `overlay.modal` (fond, ombre)                                    | `background-lifted-grey`, ombre `lifted`                              |                       |
+| `list.option.focusBackground`, `navigation.item.focusBackground` | `background-overlap-grey-hover`                                       |                       |
+| `navigation.item.activeBackground` / `activeColor`               | `background-open-blue-france` / `text-active-blue-france`             |                       |
+| `formField.background` (+ `filled*`)                             | `background-contrast-grey` (+ `-hover`)                               | `#eeeeee` / `#242424` |
+| `formField.color`, `iconColor`                                   | `text-default-grey`                                                   |                       |
+| `formField.placeholderColor`, `floatLabel*Color`                 | `text-mention-grey`                                                   |                       |
+| `formField.disabledBackground` / `disabledColor`                 | `background-contrast-grey` / `text-disabled-grey`                     |                       |
+| `formField.invalidBorderColor`                                   | `border-plain-error` (cases, radios ; champs : trait bas, ci-dessous) | `#ce0500` / `#ff5655` |
+| `formField.invalidShadow` (propre au preset)                     | `inset 0 -2px 0 0` + `border-plain-error`                             |                       |
+| `formField.disabledShadow` (propre au preset)                    | `inset 0 -2px 0 0` + `border-disabled-grey`                           |                       |
+| `formField.shadow`                                               | `inset 0 -2px 0 0` + `border-plain-grey` (trait bas de `.fr-input`)   | `#3a3a3a` / `#cecece` |
 
 Valeurs fixes (non colorées) :
 
@@ -146,9 +148,27 @@ Les ombres DSFR ne diffèrent entre clair et sombre que par leur couleur : `dsfr
 en `light-dark()` (`0 2px 6px light-dark(rgba(0, 0, 18, 0.16), rgba(0, 0, 18, 0.32))`).
 
 Dans Nora, la case à cocher, le bouton radio et l'interrupteur réutilisent les tokens
-`formField` (fond, bordure, ombre). Pour qu'ils restent lisibles avec le champ DSFR, ils reçoivent
-dès maintenant une surcharge minimale dans `src/components/index.ts` : fond
-`background-default-grey`, bordure `border-action-high-blue-france`, sans trait bas.
-De même, `button`, `splitbutton` et `selectbutton` prennent dans Nora le rayon des champs
-(`{form.field.border.radius}`) : ils sont remis à angles droits (`{border.radius.none}`), comme
-`.fr-btn`.
+`formField` (fond, bordure, ombre) : ils reçoivent leurs propres tokens DSFR (fond
+`background-default-grey`, bordure `border-action-high-blue-france`, sans trait bas). De même,
+`button`, `splitbutton` et `selectbutton` prennent dans Nora le rayon des champs : ils sont remis à
+angles droits, comme `.fr-btn`.
+
+## Tokens par composant (phase 4)
+
+Les surcharges par composant (`src/components/<fichier>.ts`) passent elles aussi par
+`dsfrDecision()` : elles suivent le thème et le mode pont. Quelques tokens **propres au preset**
+s'ajoutent à ceux de Prime pour le CSS d'appoint (`src/css/<fichier>.ts`), qui les lit avec
+`dt()` :
+
+| Token                                             | Valeur DSFR                                             | Usage                                   |
+| ------------------------------------------------- | ------------------------------------------------------- | --------------------------------------- |
+| `button.disabled.background` / `color`            | `background-disabled-grey` / `text-disabled-grey`       | bouton désactivé (au lieu de l'opacité) |
+| `button.disabled.borderColor`                     | `border-disabled-grey`                                  | contour désactivé                       |
+| `message.<sévérité>.band.background` / `color`    | `background-flat-<famille>` / `text-inverted-<famille>` | bandeau d'icône de `.fr-alert`          |
+| `message.band.width`, `message.closeButton.color` | `2.5rem`, `text-action-high-blue-france`                | bandeau, bouton de fermeture            |
+| `tabs.tabpanel.borderColor`                       | `border-default-grey`                                   | cadre du panneau d'onglets              |
+| `breadcrumb.item.current.color`                   | `text-default-grey`                                     | page courante du fil d'Ariane           |
+| `dialog.title.color`                              | `text-title-grey`                                       | titre de la modale                      |
+| `toggleswitch.handle.borderColor`                 | `border-action-high-blue-france`                        | cercle de la poignée                    |
+
+Écarts et statut de chaque composant : [`docs/ECARTS.md`](ECARTS.md).

@@ -91,7 +91,9 @@ export function createSemantic(options: SemanticOptions = {}) {
         shadow: 'none',
       },
       background: d('background-contrast-grey'),
-      disabledBackground: d('background-disabled-grey'),
+      // `.fr-input:disabled` garde son fond ; seuls le texte et le trait bas
+      // passent en gris clair.
+      disabledBackground: d('background-contrast-grey'),
       filledBackground: d('background-contrast-grey'),
       filledHoverBackground: d('background-contrast-grey-hover'),
       filledFocusBackground: d('background-contrast-grey'),
@@ -110,6 +112,10 @@ export function createSemantic(options: SemanticOptions = {}) {
       iconColor: d('text-default-grey'),
       // Trait bas des champs DSFR (`.fr-input`).
       shadow: `inset 0 -2px 0 0 ${d('border-plain-grey')}`,
+      // Tokens propres au preset (CSS d'appoint des champs, phase 4) : trait
+      // bas en erreur et désactivé.
+      invalidShadow: `inset 0 -2px 0 0 ${d('border-plain-error')}`,
+      disabledShadow: `inset 0 -2px 0 0 ${d('border-disabled-grey')}`,
     },
 
     list: {
