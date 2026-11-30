@@ -70,8 +70,30 @@ Sans retouche par composant, le preset applique déjà : bleu France en couleur 
 survol / actif DSFR, clair et sombre), surfaces et textes gris DSFR, angles droits, anneau de
 focus `2px solid #0a76f6` décalé de `2px`, police et corps DSFR (`1rem`), champs DSFR (fond
 `background-contrast-grey`, sans bordure, trait bas de 2 px porté par le token `formField.shadow`,
-rayon `0.25rem 0.25rem 0 0`). Les variantes et états fins des composants (boutons secondaires,
-messages, onglets, tags…) viennent composant par composant.
+rayon `0.25rem 0.25rem 0 0`).
+
+### Composants
+
+Le preset surcharge ensuite, composant par composant, les tokens et un peu de CSS (injecté avec le
+style du composant, seulement s'il est utilisé). Lot 1 : Button, InputText, Textarea, Select,
+Checkbox, RadioButton, ToggleSwitch, Tag, Badge, Message, Tabs, Accordion, Breadcrumb, Paginator,
+Stepper, Dialog, Tooltip, DataTable, FileUpload.
+
+Correspondance des variantes Prime → DSFR :
+
+| Prime                                                      | DSFR                                  |
+| ---------------------------------------------------------- | ------------------------------------- |
+| `p-button` (défaut)                                        | bouton primaire                       |
+| `p-button [outlined]="true"`                               | bouton secondaire                     |
+| `p-button severity="secondary"`                            | bouton tertiaire                      |
+| `p-button [text]="true"`                                   | bouton tertiaire sans contour         |
+| `p-message severity="info\|success\|warn\|error"` + `icon` | alerte (bandeau d'icône)              |
+| `p-tag` (défaut) / `severity="secondary"`                  | tag / tag cliquable                   |
+| `p-badge severity="secondary\|success\|…"`                 | badge par défaut / badges de sévérité |
+| `[invalid]="true"` sur un champ                            | trait bas rouge (`.fr-input--error`)  |
+
+Écarts, limites et correspondance des icônes (Remix Icon ↔ PrimeIcons) : voir
+[`docs/ECARTS.md`](https://github.com/aboudard/primeuix-preset-dsfr/blob/main/docs/ECARTS.md).
 
 ### Police
 

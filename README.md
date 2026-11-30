@@ -24,6 +24,10 @@ npm install
 npm exec nx -- serve demo-ng
 ```
 
+La démo compare chaque composant PrimeNG habillé par le preset au composant DSFR de référence
+(HTML DSFR dans une iframe isolée). `?bridge` charge aussi `dsfr.css` (et la police Marianne) côté
+PrimeNG. Écarts constatés : [docs/ECARTS.md](docs/ECARTS.md).
+
 ### Clé de licence PrimeUI
 
 PrimeNG 22, PrimeVue 5 et PrimeReact 11 exigent une clé

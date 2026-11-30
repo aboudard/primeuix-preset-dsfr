@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr" data-fr-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Référence DSFR</title>
+    <!--
+      Rendu DSFR de référence pour la démo (une section par composant, choisie
+      par l'ancre de l'URL). Chargé dans une iframe par app-demo-pair : la
+      feuille DSFR complète n'atteint pas la page PrimeNG.
+    -->
+    <link rel="stylesheet" href="dsfr/dsfr.min.css" />
+    <style>
+      html {
+        overflow: hidden;
+      }
+      body {
+        margin: 0;
+        padding: 4px;
+        /* Contient les marges des enfants : la hauteur observée est exacte. */
+        display: flow-root;
+      }
+      .stack > * + * {
+        margin-top: 0.75rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+      }
+      .fr-modal__body {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        box-shadow: var(--lifted-shadow);
+      }
+      /* Infobulle figée : sans le script DSFR, ni position ni flèche. */
+      .fr-tooltip {
+        position: static;
+        width: max-content;
+        padding: 0.5rem;
+        background: var(--background-overlap-grey);
+        filter: drop-shadow(var(--overlap-shadow));
+      }
+      .fr-breadcrumb,
+      .fr-stepper,
+      .fr-table {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-ref="buttons">
+      <div class="row">
+        <button class="fr-btn">Bouton primaire</button>
+        <button class="fr-btn fr-btn--secondary">Bouton secondaire</button>
+        <button class="fr-btn fr-btn--tertiary">Bouton tertiaire</button>
+        <button class="fr-btn fr-btn--tertiary-no-outline">
+          Tertiaire sans contour
+        </button>
+      </div>
+      <div class="row">
+        <button class="fr-btn fr-btn--sm">Petit</button>
+        <button class="fr-btn fr-btn--lg">Grand</button>
+      </div>
+      <div class="row">
+        <button class="fr-btn" disabled>Désactivé</button>
+        <button class="fr-btn fr-btn--secondary" disabled>Désactivé</button>
+        <button class="fr-btn fr-btn--tertiary-no-outline" disabled>
+          Désactivé
+        </button>
+      </div>
+    </div>
+
+    <div data-ref="fields">
+      <div class="fr-input-group">
+        <label class="fr-label" for="t1">Libellé champ de saisie</label>
+        <input class="fr-input" id="t1" type="text" placeholder="Texte" />
+      </div>
+      <div class="fr-input-group fr-input-group--error">
+        <label class="fr-label" for="t2">Champ en erreur</label>
+        <input class="fr-input fr-input--error" id="t2" value="Valeur" />
+        <p class="fr-error-text">Texte d'erreur obligatoire</p>
+      </div>
+      <div class="fr-input-group fr-input-group--disabled">
+        <label class="fr-label" for="t3">Champ désactivé</label>
+        <input class="fr-input" id="t3" value="Valeur" disabled />
+      </div>
+      <div class="fr-input-group">
+        <label class="fr-label" for="t4">Zone de texte</label>
+        <textarea
+          class="fr-input"
+          id="t4"
+          rows="3"
+          placeholder="Texte"
+        ></textarea>
+      </div>
+      <div class="fr-select-group">
+        <label class="fr-label" for="s1">Liste déroulante</label>
+        <select class="fr-select" id="s1">
+          <option value="" selected disabled>Sélectionner une option</option>
+          <option>Bretagne</option>
+          <option>Normandie</option>
+        </select>
+      </div>
+    </div>
+
+    <div data-ref="choices">
+      <div class="row">
+        <div class="fr-checkbox-group">
+          <input type="checkbox" id="c1" checked />
+          <label class="fr-label" for="c1">Case cochée</label>
+        </div>
+        <div class="fr-checkbox-group">
+          <input type="checkbox" id="c2" />
+          <label class="fr-label" for="c2">Case non cochée</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="fr-radio-group">
+          <input type="radio" id="r1" name="r" checked />
+          <label class="fr-label" for="r1">Oui</label>
+        </div>
+        <div class="fr-radio-group">
+          <input type="radio" id="r2" name="r" />
+          <label class="fr-label" for="r2">Non</label>
+        </div>
+      </div>
+      <div class="fr-toggle">
+        <input type="checkbox" class="fr-toggle__input" id="tg1" checked />
+        <label class="fr-toggle__label" for="tg1">Interrupteur activé</label>
+      </div>
+      <div class="fr-toggle">
+        <input type="checkbox" class="fr-toggle__input" id="tg2" />
+        <label class="fr-toggle__label" for="tg2">Interrupteur désactivé</label>
+      </div>
+    </div>
+
+    <div data-ref="tags">
+      <div class="row">
+        <p class="fr-tag">Tag</p>
+        <a class="fr-tag" href="#">Tag cliquable</a>
+        <p class="fr-tag fr-tag--sm">Petit tag</p>
+      </div>
+      <div class="row">
+        <p class="fr-badge">Badge</p>
+        <p class="fr-badge fr-badge--success">Succès</p>
+        <p class="fr-badge fr-badge--error">Erreur</p>
+        <p class="fr-badge fr-badge--info">Info</p>
+        <p class="fr-badge fr-badge--warning">Attention</p>
+      </div>
+    </div>
+
+    <div data-ref="alerts" class="stack">
+      <div class="fr-alert fr-alert--info fr-alert--sm">
+        <p>Information : texte de l'alerte.</p>
+      </div>
+      <div class="fr-alert fr-alert--success fr-alert--sm">
+        <p>Succès : texte de l'alerte.</p>
+        <button class="fr-btn--close fr-btn" title="Masquer le message">
+          Masquer le message
+        </button>
+      </div>
+      <div class="fr-alert fr-alert--warning fr-alert--sm">
+        <p>Attention : texte de l'alerte.</p>
+      </div>
+      <div class="fr-alert fr-alert--error fr-alert--sm">
+        <p>Erreur : petite alerte.</p>
+      </div>
+      <div class="fr-alert fr-alert--info">
+        <h3 class="fr-alert__title">Alerte avec titre</h3>
+        <p>Description de l'alerte.</p>
+      </div>
+    </div>
+
+    <div data-ref="tabs">
+      <div class="fr-tabs">
+        <ul class="fr-tabs__list" role="tablist" aria-label="Onglets">
+          <li role="presentation">
+            <button class="fr-tabs__tab" role="tab" aria-selected="true">
+              Onglet 1
+            </button>
+          </li>
+          <li role="presentation">
+            <button class="fr-tabs__tab" role="tab" aria-selected="false">
+              Onglet 2
+            </button>
+          </li>
+          <li role="presentation">
+            <button class="fr-tabs__tab" role="tab" aria-selected="false">
+              Onglet 3
+            </button>
+          </li>
+        </ul>
+        <div class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel">
+          <p>Contenu de l'onglet 1</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-ref="accordion">
+      <div class="fr-accordions-group">
+        <section class="fr-accordion">
+          <h3 class="fr-accordion__title">
+            <button class="fr-accordion__btn" aria-expanded="true">
+              Intitulé accordéon
+            </button>
+          </h3>
+          <div class="fr-collapse fr-collapse--expanded">
+            Contenu de l'accordéon
+          </div>
+        </section>
+        <section class="fr-accordion">
+          <h3 class="fr-accordion__title">
+            <button class="fr-accordion__btn" aria-expanded="false">
+              Intitulé accordéon
+            </button>
+          </h3>
+        </section>
+      </div>
+    </div>
+
+    <div data-ref="breadcrumb">
+      <nav role="navigation" class="fr-breadcrumb" aria-label="vous êtes ici :">
+        <!-- Sans .fr-collapse : sous 48em, le DSFR replie le fil derrière un bouton. -->
+        <div>
+          <ol class="fr-breadcrumb__list">
+            <li><a class="fr-breadcrumb__link" href="#">Accueil</a></li>
+            <li>
+              <a class="fr-breadcrumb__link" href="#">Segment de niveau 1</a>
+            </li>
+            <li>
+              <a class="fr-breadcrumb__link" aria-current="page"
+                >Page actuelle</a
+              >
+            </li>
+          </ol>
+        </div>
+      </nav>
+    </div>
+
+    <div data-ref="pagination">
+      <nav role="navigation" class="fr-pagination" aria-label="Pagination">
+        <ul class="fr-pagination__list">
+          <li>
+            <a class="fr-pagination__link fr-pagination__link--first" href="#"
+              >Première page</a
+            >
+          </li>
+          <li>
+            <a class="fr-pagination__link fr-pagination__link--prev" href="#"
+              >Page précédente</a
+            >
+          </li>
+          <li><a class="fr-pagination__link" href="#">1</a></li>
+          <li><a class="fr-pagination__link" href="#">2</a></li>
+          <li><a class="fr-pagination__link" aria-current="page">3</a></li>
+          <li><a class="fr-pagination__link" href="#">4</a></li>
+          <li><a class="fr-pagination__link" href="#">5</a></li>
+          <li>
+            <a class="fr-pagination__link fr-pagination__link--next" href="#"
+              >Page suivante</a
+            >
+          </li>
+          <li>
+            <a class="fr-pagination__link fr-pagination__link--last" href="#"
+              >Dernière page</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div data-ref="stepper">
+      <div class="fr-stepper">
+        <h2 class="fr-stepper__title">
+          Étape 2
+          <span class="fr-stepper__state">Étape 2 sur 3</span>
+        </h2>
+        <div
+          class="fr-stepper__steps"
+          data-fr-current-step="2"
+          data-fr-steps="3"
+        ></div>
+        <p class="fr-stepper__details">
+          <span class="fr-text--bold">Étape suivante :</span> Étape 3
+        </p>
+      </div>
+    </div>
+
+    <div data-ref="modal">
+      <div class="fr-modal__body">
+        <div class="fr-modal__header">
+          <button class="fr-btn--close fr-btn" title="Fermer">Fermer</button>
+        </div>
+        <div class="fr-modal__content">
+          <h1 class="fr-modal__title">Titre de la modale</h1>
+          <p>Contenu de la fenêtre modale.</p>
+        </div>
+        <div class="fr-modal__footer">
+          <div class="fr-btns-group fr-btns-group--right fr-btns-group--inline">
+            <button class="fr-btn fr-btn--secondary">Annuler</button>
+            <button class="fr-btn">Valider</button>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 1.5rem">
+        <span class="fr-tooltip fr-placement fr-tooltip--shown" role="tooltip">
+          Texte de l'infobulle
+        </span>
+      </p>
+    </div>
+
+    <div data-ref="table">
+      <div class="fr-table">
+        <div class="fr-table__wrapper">
+          <div class="fr-table__container">
+            <div class="fr-table__content">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Commune</th>
+                    <th scope="col">Département</th>
+                    <th scope="col">Population</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Paris</td>
+                    <td>75</td>
+                    <td>2103778</td>
+                  </tr>
+                  <tr>
+                    <td>Marseille</td>
+                    <td>13</td>
+                    <td>877215</td>
+                  </tr>
+                  <tr>
+                    <td>Lyon</td>
+                    <td>69</td>
+                    <td>520774</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-ref="upload">
+      <div class="fr-upload-group">
+        <label class="fr-label" for="u1">
+          Ajouter des fichiers
+          <span class="fr-hint-text"
+            >Taille maximale : 500 Mo. Formats supportés : jpg, png, pdf.</span
+          >
+        </label>
+        <input class="fr-upload" type="file" id="u1" multiple />
+      </div>
+    </div>
+
+    <script>
+      // Section affichée : ancre de l'URL.
+      const ref = location.hash.slice(1);
+      for (const el of document.querySelectorAll('[data-ref]')) {
+        if (el.dataset.ref !== ref) el.remove();
+      }
+      // Thème : suit l'attribut data-fr-theme de la page parente.
+      const host =
+        window.parent !== window ? parent.document.documentElement : null;
+      const sync = () =>
+        document.documentElement.setAttribute(
+          'data-fr-theme',
+          host?.getAttribute('data-fr-theme') ?? 'light',
+        );
+      if (host) {
+        sync();
+        new MutationObserver(sync).observe(host, {
+          attributes: true,
+          attributeFilter: ['data-fr-theme'],
+        });
+      }
+      // Hauteur de l'iframe ajustée au contenu.
+      const fit = () => {
+        if (window.frameElement) {
+          window.frameElement.style.height =
+            Math.ceil(document.body.getBoundingClientRect().height) + 'px';
+        }
+      };
+      new ResizeObserver(fit).observe(document.body);
+      window.addEventListener('load', fit);
+      document.fonts?.ready.then(fit);
+      // Liens de démonstration inertes.
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a[href="#"]')) e.preventDefault();
+      });
+    </script>
+  </body>
+</html>
